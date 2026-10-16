@@ -1,0 +1,13 @@
+# 真实之眼 — 运行依赖（仅 Windows）
+#
+# 默认走 Windows 自带 OCR，所以下面这组就够了：约 30MB。
+pywin32>=306
+mss>=9.0.2,<10
+Pillow>=11.3.0,<12
+numpy>=1.26
+uiautomation>=2.0.29,<3
+winsdk>=1.0.0b10
+
+# 需要更准的中文识别时再装这一条（约 240MB，onnxruntime + 模型）。
+# 装好后把 eye_see / eye_find 的 accurate 设为 true 就会用它。
+# rapidocr_onnxruntime>=1.4.4,<2

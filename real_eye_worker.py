@@ -513,6 +513,11 @@ def ocr_fast(image):
     return rows or None
 
 
+def looks_underread(rows, image):
+    """快速 OCR 在大图上只蹦出不到两行，多半是读瞎了——值得用慢引擎重读。"""
+    return rows is not None and len(rows) < 2 and image.height > 300
+
+
 def read_text(hwnd, region, wait_seconds, accurate=False):
     """OCR pass: positioned text for apps that expose no control tree, and for
     text drawn inside a single control the tree cannot break apart.
@@ -533,6 +538,8 @@ def read_text(hwnd, region, wait_seconds, accurate=False):
     rows = None
     if not accurate:
         rows = ocr_fast(image)
+        if looks_underread(rows, image):
+            rows = None  # 快速引擎没读出内容，落回慢引擎，别让调用方手选 accurate
     if rows is None:
         if ocr_engine is None:
             ocr_engine = RapidOCR()
@@ -916,6 +923,14 @@ def selftest():
     # 只读：不提供任何点击/输入动作
     assert "click_at" not in globals() and "scroll_at" not in globals()
     print("PASS: read-only — no click or scroll action exists")
+
+    # 快速 OCR 读瞎自动升级：大图上近空结果触发慢引擎重读
+    assert looks_underread(None, Image.new("RGB", (800, 600))) is False  # None 走原本回退
+    assert looks_underread([], Image.new("RGB", (800, 600))) is True     # 空行大图 → 重读
+    assert looks_underread([("b", "t", 0.9)], Image.new("RGB", (800, 600))) is True
+    assert looks_underread([], Image.new("RGB", (200, 100))) is False    # 小图一条没有也正常
+    assert looks_underread([("b", "t", 0.9)] * 3, Image.new("RGB", (800, 600))) is False
+    print("PASS: looks_underread escalates empty near-empty reads on large images only")
     return 0
 
 

@@ -50,11 +50,16 @@ Windows 上建议写 `python.exe` 的绝对路径。
 | 工具 | 做什么 |
 |---|---|
 | `eye_windows` | 列出当前可见的窗口 |
-| `eye_see` | 读一个窗口：控件清单（角色/名字/坐标/可点/启用状态）+ 画面上所有文字和坐标。不填目标就读当前前台窗口。`mark=true` 额外返回一张把每个元素编号画好的图，适合能看图的模型；同时给 `changed`，表示相比上次读取界面有没有变化 |
-| `eye_find` | 按名字找东西在哪：优先查控件表（精确），没有再找 OCR 文字。返回屏幕坐标 |
-| `eye_wait` | 等到某段文字出现（或超时）。用于等界面反应，比如等"发送"亮起来 |
+| `eye_see` | 读一个窗口：控件清单 + 画面上所有文字和坐标。每个元素带 `id`、`action`（click/fill/toggle/select/slide/scroll）、状态（启用/在屏/焦点/勾选/选中/展开/值/值域/快捷键/滚动位置）。不填目标就读当前前台窗口。`mark=true` 额外返回一张按同样编号画好的图，并给 `changed` 表示界面有没有变化 |
+| `eye_find` | 按名字找东西在哪：优先查控件表（精确），没有再找 OCR 文字。返回屏幕坐标和 `action` |
+| `eye_wait` | 等界面变化：等文字出现（`until_text`）、等控件出现（`until_element`，可要求 visible/enabled/focused）、等窗口出现（`until_window`），条件可组合 |
 
-`eye_see` / `eye_find` 有个 `accurate` 开关：默认快（Windows 自带 OCR，约 0.4 秒），设为 `true` 换 RapidOCR（约 4 秒，中文更准）。
+`eye_see` / `eye_find` 的常用开关：
+
+- `format`：`json`（默认）或 `tree`。`tree` 一行一个元素（编号、坐标、角色、动作、状态），比 JSON 省大量 token。
+- `accurate`：默认快（Windows 自带 OCR，约 0.4 秒），设为 `true` 换 RapidOCR（约 4 秒，中文更准）。
+- `dom`：浏览器窗口只读网页内容，过滤地址栏/工具栏等外壳；找不到网页内容时自动退回整窗（返回 `dom_fallback`）。Electron 应用（如 VS Code、微信开发者工具）同样适用。
+
 
 ## 快不快
 

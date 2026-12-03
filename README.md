@@ -60,6 +60,7 @@ Windows 上建议写 `python.exe` 的绝对路径。
 - `accurate`：默认快（Windows 自带 OCR，约 0.4 秒），设为 `true` 换 RapidOCR（约 4 秒，中文更准）。
 - `dom`：浏览器窗口只读网页内容，过滤地址栏/工具栏等外壳；找不到网页内容时自动退回整窗（返回 `dom_fallback`）。Electron 应用（如 VS Code、微信开发者工具）同样适用。
 - `max_width`：`mark` 返回图的最大宽度，超过等比缩小（坐标不受影响）。
+- `text`：读取文档/编辑框全文（TextPattern），屏外和虚拟化内容一次拿全，不用滚动 + OCR；上限 2 万字，返回 `document` 字段。
 
 画面没变时控件树直接复用上次结果，重复读取更快。密码框里的文字自动替换成圆点，`mark` 图里对应区域涂黑，明文不出本机。
 

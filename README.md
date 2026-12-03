@@ -50,6 +50,7 @@ Windows 上建议写 `python.exe` 的绝对路径。
 | 工具 | 做什么 |
 |---|---|
 | `eye_windows` | 列出当前可见的窗口 |
+| `eye_desktop` | 全桌面一眼：光标位置、活动窗口、窗口清单、显示器布局（矩形/主屏/DPI 缩放） |
 | `eye_see` | 读一个窗口：控件清单 + 画面上所有文字和坐标。每个元素带 `id`、`action`（click/fill/toggle/select/slide/scroll）、状态（启用/在屏/焦点/勾选/选中/展开/值/值域/快捷键/滚动位置）。不填目标就读当前前台窗口。`mark=true` 额外返回一张按同样编号画好的图，并给 `changed` 表示界面有没有变化 |
 | `eye_find` | 按名字找东西在哪：优先查控件表（精确），没有再找 OCR 文字。返回屏幕坐标和 `action` |
 | `eye_wait` | 等界面变化：等文字出现（`until_text`）、等控件出现（`until_element`，可要求 visible/enabled/focused）、等窗口出现（`until_window`），条件可组合 |
